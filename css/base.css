@@ -1,0 +1,170 @@
+/* ============================================================
+   base.css — Estilos compartilhados entre todas as páginas
+   Titflix · Glassmorphism Design System
+   ============================================================ */
+
+/* ── RESET ───────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box; /* inclui padding e borda no cálculo de largura/altura */
+  margin: 0;              /* remove margens padrão do navegador */
+  padding: 0;             /* remove espaçamentos internos padrão do navegador */
+}
+
+/* ── VARIÁVEIS GLOBAIS (Design Tokens) ───────────────────── */
+:root {
+  /* Glassmorphism — camadas de transparência progressiva */
+  --glass:        rgba(255, 255, 255, 0.05);  /* vidro mais sutil, quase invisível */
+  --glass-md:     rgba(255, 255, 255, 0.08);  /* vidro médio, para hovers e fundos */
+  --glass-hi:     rgba(255, 255, 255, 0.13);  /* vidro de alto contraste, interações */
+  --glass-border: rgba(255, 255, 255, 0.10);  /* bordas translúcidas dos elementos */
+
+  /* Desfoque (backdrop-filter) */
+  --blur:    blur(20px); /* desfoque padrão do efeito vidro */
+  --blur-sm: blur(10px); /* desfoque leve para elementos menores */
+
+  /* Paleta de cores */
+  --red:      #ff2d55;               /* vermelho principal da marca Titflix */
+  --red-glow: rgba(255, 45, 85, 0.35); /* brilho difuso vermelho para sombras/glows */
+
+  /* Tipografia */
+  --font: 'Outfit', sans-serif; /* fonte principal do projeto */
+
+  /* Cores de texto */
+  --text:     #ffffff;                  /* texto branco puro (títulos, destaques) */
+  --text-dim: rgba(255, 255, 255, 0.55); /* texto dimmer (secundário, legendas) */
+}
+
+/* ── COMPORTAMENTO HTML ──────────────────────────────────── */
+html {
+  scroll-behavior: smooth; /* animação suave ao navegar por âncoras (#) */
+}
+
+/* ── FUNDO ANIMADO (Orbs) ────────────────────────────────── */
+/* Container fixo que fica por trás de todo o conteúdo */
+.bg-orbs {
+  position: fixed;        /* fixado na tela, não rola com o scroll */
+  inset: 0;               /* cobre todo o viewport (top/right/bottom/left: 0) */
+  z-index: 0;             /* fica abaixo de todo o conteúdo */
+  pointer-events: none;   /* não interfere com cliques do usuário */
+  overflow: hidden;       /* esconde orbs que saem do viewport */
+}
+
+/* Cada orb é um círculo colorido desfocado */
+.orb {
+  position: absolute;     /* posicionado livremente dentro do container */
+  border-radius: 50%;     /* forma circular perfeita */
+  filter: blur(80px);     /* desfoque extremo para efeito de névoa de luz */
+  opacity: 0.45;          /* semi-transparente para integrar ao fundo escuro */
+  animation: drift 18s ease-in-out infinite; /* flutuação contínua e suave */
+}
+
+/* Animação de deriva — movimento orgânico dos orbs */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }          /* posição inicial/final */
+  33%       { transform: translate(30px, -40px) scale(1.05); } /* deriva para cima-direita */
+  66%       { transform: translate(-20px, 30px) scale(0.95); } /* deriva para baixo-esquerda */
+}
+
+/* Textura de ruído sutil sobre o fundo (pseudo-elemento) */
+.bg-noise {
+  position: fixed;        /* cobre toda a tela junto com os orbs */
+  inset: 0;               /* expansão total */
+  z-index: 0;             /* mesmo nível do container de orbs */
+  opacity: 0.025;         /* quase invisível, apenas adiciona textura */
+  pointer-events: none;   /* não captura eventos do mouse */
+  /* Imagem SVG inline com filtro fractalNoise para simular grão de papel */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px; /* tamanho do tile do padrão de ruído */
+}
+
+/* ── ANIMAÇÃO DE ENTRADA DA PÁGINA ───────────────────────── */
+@keyframes pageIn {
+  from {
+    opacity: 0;               /* começa invisível */
+    transform: translateY(20px); /* começa levemente deslocado para baixo */
+  }
+  to {
+    opacity: 1;               /* termina totalmente visível */
+    transform: translateY(0); /* retorna à posição original */
+  }
+}
+
+/* ── UTILITÁRIOS DE BADGE (etiquetas/tags) ───────────────── */
+.badge {
+  padding: 4px 10px;     /* espaçamento interno (vertical | horizontal) */
+  border-radius: 6px;    /* cantos levemente arredondados */
+  font-size: 0.72rem;    /* tamanho pequeno para informação auxiliar */
+  font-weight: 600;      /* negrito para legibilidade em tamanho pequeno */
+  letter-spacing: 0.5px; /* espaçamento entre letras para leitura */
+}
+
+/* Badge verde — indicador de compatibilidade/aprovação */
+.badge-green {
+  background: rgba(70, 211, 105, 0.15); /* fundo verde translúcido */
+  color: #46d369;                        /* texto verde vivo */
+  border: 1px solid rgba(70, 211, 105, 0.2); /* borda verde sutil */
+}
+
+/* Badge de vidro — informações neutras (ano, gênero) */
+.badge-glass {
+  background: var(--glass-md);          /* fundo glassmorphism */
+  color: var(--text-dim);               /* texto acinzentado */
+  border: 1px solid var(--glass-border); /* borda translúcida */
+  backdrop-filter: var(--blur-sm);      /* desfoque de fundo */
+}
+
+/* Badge dourado — indicador de avaliação/estrela */
+.badge-star {
+  background: rgba(255, 200, 10, 0.12); /* fundo amarelo translúcido */
+  color: #ffc80a;                        /* texto dourado */
+  border: 1px solid rgba(255, 200, 10, 0.2); /* borda dourada sutil */
+}
+
+/* ── BOTÕES ───────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;  /* flexbox inline para alinhar ícone + texto */
+  align-items: center;   /* centraliza verticalmente os filhos */
+  gap: 8px;              /* espaço entre ícone e texto */
+  padding: 13px 26px;    /* espaçamento interno generoso */
+  border-radius: 12px;   /* cantos bem arredondados */
+  border: none;          /* remove borda padrão do button */
+  font-family: var(--font); /* usa a fonte do projeto */
+  font-size: 0.9rem;     /* tamanho legível */
+  font-weight: 600;      /* negrito para destaque */
+  cursor: pointer;       /* muda cursor para indicar clicabilidade */
+  transition: all 0.25s ease; /* suaviza todas as mudanças de estado */
+  letter-spacing: 0.3px; /* leve espaçamento entre letras */
+}
+
+/* Botão primário — ação principal (ex: Assistir) */
+.btn-primary {
+  background: #fff;     /* fundo branco puro para máximo contraste */
+  color: #000;          /* texto preto sobre branco */
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15); /* brilho sutil embaixo */
+}
+
+.btn-primary:hover {
+  background: rgba(255, 255, 255, 0.88); /* levemente translúcido no hover */
+  transform: translateY(-2px);           /* sobe 2px para dar sensação de elevação */
+  box-shadow: 0 8px 30px rgba(255, 255, 255, 0.2); /* sombra mais intensa */
+}
+
+/* Botão de vidro — ação secundária (ex: Mais Informações) */
+.btn-glass {
+  background: var(--glass-md);           /* fundo glassmorphism */
+  backdrop-filter: var(--blur);          /* desfoque de fundo */
+  border: 1px solid var(--glass-border); /* borda translúcida */
+  color: var(--text);                    /* texto branco */
+}
+
+.btn-glass:hover {
+  background: var(--glass-hi);    /* vidro mais opaco no hover */
+  transform: translateY(-2px);   /* efeito de elevação */
+}
+
+/* ── RESPONSIVIDADE COMPARTILHADA ────────────────────────── */
+@media (max-width: 480px) {
+  .badge {
+    font-size: 0.65rem; /* reduz badges em telas muito pequenas */
+  }
+}

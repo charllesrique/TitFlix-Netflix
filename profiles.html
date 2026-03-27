@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Titflix — Selecione seu perfil para começar a assistir">
+  <title>Titflix — Quem está assistindo?</title>
+
+  <!-- Pré-conexão ao servidor de fontes para carregamento mais rápido -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Estilos compartilhados e específicos da página -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/profiles.css">
+</head>
+<body>
+
+  <!-- ── FUNDO ANIMADO ────────────────────────────────────── -->
+  <!-- Orbs: círculos coloridos com blur que criam o ambiente visual -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <!-- Textura de ruído sutil sobre o fundo -->
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <!-- ── CONTEÚDO PRINCIPAL ───────────────────────────────── -->
+  <main class="profiles-page" id="page">
+
+    <!-- Logo da plataforma -->
+    <div class="logo-wrap" role="img" aria-label="Titflix">
+      <div class="logo-icon" aria-hidden="true">▶</div>
+      <span class="logo-text">TITFLIX</span>
+    </div>
+
+    <!-- Título e subtítulo da tela de seleção -->
+    <h1 class="profiles-heading">Quem está assistindo?</h1>
+    <p class="profiles-subheading">Selecione seu perfil para continuar</p>
+
+    <!-- Grade com os cards de perfil dos personagens -->
+    <section aria-label="Seleção de perfis">
+      <div class="profiles-grid">
+
+        <!-- Perfil: Robin -->
+        <a class="profile-card"
+           href="index.html"
+           style="--card-color: #ffd60a"
+           onclick="selectProfile(event, 'Robin', 'assets/Robin.jpg', '#ffd60a')"
+           aria-label="Selecionar perfil Robin">
+          <div class="avatar-shell">
+            <div class="avatar-inner">
+              <img src="assets/Robin.jpg" alt="Robin — Líder dos Jovens Titãs">
+              <!-- Overlay com ícone de play (visível no hover) -->
+              <div class="avatar-overlay" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="profile-name-wrap">
+            <span class="profile-name">Robin</span>
+            <span class="profile-tag">Líder</span>
+          </div>
+        </a>
+
+        <!-- Perfil: Mutano -->
+        <a class="profile-card"
+           href="index.html"
+           style="--card-color: #4caf50"
+           onclick="selectProfile(event, 'Mutano', 'assets/mutano.jpg', '#4caf50')"
+           aria-label="Selecionar perfil Mutano">
+          <div class="avatar-shell">
+            <div class="avatar-inner">
+              <img src="assets/mutano.jpg" alt="Mutano — Shapeshifter verde">
+              <div class="avatar-overlay" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="profile-name-wrap">
+            <span class="profile-name">Mutano</span>
+            <span class="profile-tag">Shapeshifter</span>
+          </div>
+        </a>
+
+        <!-- Perfil: Ravena -->
+        <a class="profile-card"
+           href="index.html"
+           style="--card-color: #9c27b0"
+           onclick="selectProfile(event, 'Ravena', 'assets/Ravena.jpg', '#9c27b0')"
+           aria-label="Selecionar perfil Ravena">
+          <div class="avatar-shell">
+            <div class="avatar-inner">
+              <img src="assets/Ravena.jpg" alt="Ravena — Mística das sombras">
+              <div class="avatar-overlay" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="profile-name-wrap">
+            <span class="profile-name">Ravena</span>
+            <span class="profile-tag">Mística</span>
+          </div>
+        </a>
+
+        <!-- Perfil: Estelar -->
+        <a class="profile-card"
+           href="index.html"
+           style="--card-color: #ff2d55"
+           onclick="selectProfile(event, 'Estelar', 'assets/Estelar.jpg', '#ff2d55')"
+           aria-label="Selecionar perfil Estelar">
+          <div class="avatar-shell">
+            <div class="avatar-inner">
+              <img src="assets/Estelar.jpg" alt="Estelar — Princesa tamaraniana">
+              <div class="avatar-overlay" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="profile-name-wrap">
+            <span class="profile-name">Estelar</span>
+            <span class="profile-tag">Tamaraniana</span>
+          </div>
+        </a>
+
+        <!-- Perfil: Cyborg -->
+        <a class="profile-card"
+           href="index.html"
+           style="--card-color: #00bcd4"
+           onclick="selectProfile(event, 'Cyborg', 'assets/Cyborg.jpg', '#00bcd4')"
+           aria-label="Selecionar perfil Cyborg">
+          <div class="avatar-shell">
+            <div class="avatar-inner">
+              <img src="assets/Cyborg.jpg" alt="Cyborg — Meio homem, meio máquina">
+              <div class="avatar-overlay" aria-hidden="true">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="profile-name-wrap">
+            <span class="profile-name">Cyborg</span>
+            <span class="profile-tag">Ciborgue</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- Separador visual -->
+    <div class="profiles-divider" aria-hidden="true"></div>
+
+    <!-- Botão de gerenciamento de perfis -->
+    <button class="manage-btn" onclick="alert('Gerenciar perfis — em breve!')">
+      ✏️ Gerenciar Perfis
+    </button>
+
+  </main>
+
+  <!-- Lógica de seleção de perfil e animação de transição -->
+  <script src="js/profiles.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,877 @@
+/* ============================================================
+   home.css — Estilos exclusivos da tela principal (home)
+   ============================================================ */
+
+/* ── BODY ────────────────────────────────────────────────── */
+body {
+  background: #050508;      /* fundo quase preto com tom azulado escuro */
+  color: var(--text);       /* cor de texto padrão: branco */
+  font-family: var(--font); /* fonte principal do projeto */
+  overflow-x: hidden;       /* impede scroll horizontal indesejado */
+  min-height: 100vh;        /* página ocupa no mínimo toda a tela */
+}
+
+/* ── VARIÁVEIS ESPECÍFICAS DA HOME ──────────────────────── */
+:root {
+  --nav-h: 72px; /* altura da barra de navegação (usada para padding do hero) */
+}
+
+/* ── ORBS DA HOME (tamanhos diferentes dos da profiles) ─── */
+/* Orb vermelho — canto superior esquerdo */
+.orb-a {
+  width: 700px; height: 700px;   /* maior para cobrir mais área */
+  background: radial-gradient(circle, #ff2d55 0%, transparent 65%);
+  top: -200px; left: -200px;     /* posicionado fora da tela */
+}
+
+/* Orb roxo — lado direito */
+.orb-b {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, #6200ea 0%, transparent 65%);
+  top: 20%; right: -150px;
+  animation-delay: -7s; /* defasagem para movimento assíncrono */
+}
+
+/* Orb azul — parte inferior */
+.orb-c {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #0039cb 0%, transparent 65%);
+  bottom: 0; left: 25%;
+  animation-delay: -14s; /* maior defasagem para ritmo diferente */
+}
+
+/* ── WRAPPER PRINCIPAL (relativo aos orbs) ───────────────── */
+#page-wrap {
+  position: relative; /* cria contexto de empilhamento acima dos orbs */
+  z-index: 1;         /* fica acima do z-index 0 do fundo */
+  animation: pageIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; /* entrada suave */
+}
+
+/* ── BARRA DE NAVEGAÇÃO ──────────────────────────────────── */
+.navbar {
+  position: fixed;        /* fixada no topo, não rola com a página */
+  top: 0; left: 0; right: 0; /* estica de ponta a ponta */
+  z-index: 1000;          /* acima de todo conteúdo da página */
+  height: var(--nav-h);   /* altura definida pela variável --nav-h */
+  display: flex;          /* flexbox para alinhar logo, links e ações */
+  align-items: center;    /* centraliza verticalmente todos os itens */
+  justify-content: space-between; /* logo à esquerda, ações à direita */
+  padding: 0 48px;        /* espaçamento horizontal generoso */
+  background: rgba(5, 5, 8, 0.3); /* fundo escuro translúcido */
+  backdrop-filter: blur(24px);    /* desfoque intenso para glassmorphism */
+  -webkit-backdrop-filter: blur(24px); /* compatibilidade Safari */
+  border-bottom: 1px solid transparent; /* borda base (transparente) */
+  transition: border-color 0.3s, background 0.3s; /* suaviza mudança ao scroll */
+}
+
+/* Estado da navbar após scroll — fica mais opaca */
+.navbar.scrolled {
+  background: rgba(5, 5, 8, 0.85); /* fundo mais escuro/opaco */
+  border-color: var(--glass-border); /* borda translúcida aparece */
+}
+
+/* Grupo esquerdo da navbar (logo + links) */
+.nav-left {
+  display: flex;       /* alinha os itens horizontalmente */
+  align-items: center; /* centraliza verticalmente */
+  gap: 36px;           /* espaço entre logo e links */
+}
+
+/* Grupo direito da navbar (ícones + perfil) */
+.nav-right {
+  display: flex;       /* alinha os itens horizontalmente */
+  align-items: center; /* centraliza verticalmente */
+  gap: 10px;           /* espaço entre botões de ação */
+}
+
+/* ── LOGO ────────────────────────────────────────────────── */
+.logo {
+  display: flex;       /* alinha ícone e texto */
+  align-items: center; /* centraliza verticalmente */
+  gap: 10px;           /* espaço entre ícone e texto */
+  text-decoration: none; /* remove sublinhado do link */
+  flex-shrink: 0;      /* não permite que o logo encolha */
+}
+
+/* Ícone quadrado do logo */
+.logo-icon {
+  width: 36px; height: 36px; /* tamanho fixo quadrado */
+  border-radius: 8px;         /* cantos arredondados */
+  background: var(--red);     /* vermelho da marca */
+  display: flex;               /* centraliza o símbolo ▶ */
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;             /* tamanho do símbolo interno */
+  box-shadow: 0 0 20px var(--red-glow); /* brilho vermelho ao redor */
+  flex-shrink: 0;              /* não encolhe */
+}
+
+/* Nome "TITFLIX" com gradiente */
+.logo-text {
+  font-size: 1.35rem;    /* tamanho levemente menor que na tela de perfis */
+  font-weight: 800;      /* ultra negrito */
+  letter-spacing: 5px;   /* espaçamento entre letras de branding */
+  background: linear-gradient(135deg, #fff 40%, rgba(255, 255, 255, 0.5));
+  -webkit-background-clip: text;        /* gradiente aplicado ao texto */
+  -webkit-text-fill-color: transparent; /* texto transparente para ver gradiente */
+  background-clip: text;
+}
+
+/* ── LINKS DE NAVEGAÇÃO ──────────────────────────────────── */
+.nav-links {
+  display: flex;   /* layout horizontal */
+  list-style: none; /* remove bullets da lista */
+  gap: 4px;        /* pequeno espaço entre os links */
+}
+
+.nav-links a {
+  text-decoration: none;       /* sem sublinhado */
+  color: var(--text-dim);      /* texto acinzentado por padrão */
+  font-size: 0.82rem;          /* tamanho pequeno */
+  font-weight: 500;            /* peso médio */
+  padding: 7px 14px;           /* área clicável generosa */
+  border-radius: 8px;          /* cantos arredondados */
+  transition: all 0.2s;        /* suaviza hover */
+  letter-spacing: 0.3px;       /* espaçamento sutil */
+}
+
+/* Estado hover e ativo dos links */
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text);           /* texto branco em destaque */
+  background: var(--glass-md);  /* fundo glassmorphism */
+}
+
+/* ── BOTÕES DE ÍCONE (busca, notificações) ───────────────── */
+.icon-btn {
+  width: 38px; height: 38px;   /* quadrado fixo */
+  border: 1px solid var(--glass-border); /* borda translúcida */
+  background: var(--glass);    /* fundo glassmorphism */
+  backdrop-filter: var(--blur-sm); /* desfoque leve */
+  -webkit-backdrop-filter: var(--blur-sm);
+  color: var(--text-dim);      /* ícone acinzentado */
+  border-radius: 10px;         /* cantos arredondados */
+  font-size: 1rem;             /* tamanho do emoji/ícone */
+  cursor: pointer;             /* cursor de mão */
+  display: flex;               /* centraliza o ícone */
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;        /* suaviza hover */
+}
+
+.icon-btn:hover {
+  background: var(--glass-hi); /* fundo mais opaco */
+  color: var(--text);          /* ícone branco */
+}
+
+/* ── MENU DE PERFIL (dropdown) ───────────────────────────── */
+.nav-profile {
+  position: relative;  /* contexto para o dropdown absoluto */
+  display: flex;       /* alinha avatar, nome e seta */
+  align-items: center; /* centraliza verticalmente */
+  gap: 8px;            /* espaço entre elementos */
+  padding: 6px 12px 6px 6px; /* espaçamento assimétrico (mais à direita) */
+  border-radius: 12px; /* cantos arredondados */
+  border: 1px solid var(--glass-border); /* borda sutil */
+  background: var(--glass); /* fundo glassmorphism */
+  backdrop-filter: var(--blur-sm); /* desfoque */
+  cursor: pointer;     /* cursor de mão */
+  transition: all 0.2s; /* suaviza hover */
+  user-select: none;   /* impede seleção de texto ao clicar */
+}
+
+.nav-profile:hover {
+  background: var(--glass-md);                 /* fundo mais opaco */
+  border-color: rgba(255, 255, 255, 0.2);      /* borda mais visível */
+}
+
+/* Avatar do perfil logado */
+.nav-avatar {
+  width: 30px; height: 30px; /* tamanho pequeno para a navbar */
+  border-radius: 8px;         /* cantos arredondados */
+  object-fit: cover;          /* recorta a imagem mantendo proporção */
+  border: 1.5px solid rgba(255, 255, 255, 0.2); /* borda sutil ao redor */
+}
+
+/* Nome do usuário logado */
+.nav-username {
+  font-size: 0.82rem; /* pequeno para caber na navbar */
+  font-weight: 600;   /* negrito */
+  color: var(--text); /* branco */
+  white-space: nowrap; /* não quebra linha */
+}
+
+/* Seta indicadora do dropdown */
+.nav-chevron {
+  font-size: 0.6rem;         /* seta pequena */
+  color: var(--text-dim);    /* acinzentada */
+  transition: transform 0.3s; /* rotação suave */
+  margin-left: 2px;           /* pequeno espaço */
+}
+
+/* Rotaciona a seta quando o dropdown está aberto */
+.nav-profile.open .nav-chevron {
+  transform: rotate(180deg); /* aponta para cima quando aberto */
+}
+
+/* ── DROPDOWN DO PERFIL ──────────────────────────────────── */
+.dropdown {
+  position: absolute;   /* posicionado relativo ao nav-profile */
+  top: calc(100% + 12px); /* 12px abaixo do nav-profile */
+  right: 0;             /* alinhado à direita */
+  min-width: 200px;     /* largura mínima confortável */
+  background: rgba(12, 12, 18, 0.9); /* fundo muito escuro translúcido */
+  backdrop-filter: blur(30px);        /* desfoque intenso */
+  -webkit-backdrop-filter: blur(30px);
+  border: none;         /* sem borda */
+  border-radius: 14px;  /* cantos bem arredondados */
+  overflow: hidden;     /* recorta itens nos cantos */
+  opacity: 0;           /* invisível por padrão */
+  pointer-events: none; /* não captura cliques quando fechado */
+  transform: translateY(-8px) scale(0.97); /* levemente acima e menor */
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1); /* animação spring */
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); /* sombra profunda */
+}
+
+/* Estado aberto do dropdown */
+.nav-profile.open .dropdown {
+  opacity: 1;           /* fica visível */
+  pointer-events: all;  /* captura cliques */
+  transform: translateY(0) scale(1); /* volta à posição e tamanho normais */
+}
+
+/* Cabeçalho do dropdown (avatar grande + nome + status) */
+.dropdown-header {
+  padding: 14px 16px;   /* espaçamento interno */
+  display: flex;         /* alinha avatar e informações */
+  align-items: center;  /* centraliza verticalmente */
+  gap: 10px;            /* espaço entre avatar e texto */
+}
+
+.dropdown-header img {
+  width: 36px; height: 36px; /* avatar médio */
+  border-radius: 9px;         /* cantos arredondados */
+  object-fit: cover;          /* mantém proporção */
+}
+
+/* Textos do cabeçalho do dropdown */
+.dropdown-header-info span:first-child {
+  display: block;      /* cada span em sua própria linha */
+  font-size: 0.9rem;   /* nome em tamanho legível */
+  font-weight: 600;    /* negrito */
+}
+
+.dropdown-header-info span:last-child {
+  display: block;
+  font-size: 0.72rem;       /* status menor */
+  color: var(--text-dim);   /* acinzentado */
+}
+
+/* Itens do menu dropdown */
+.dropdown-item {
+  display: flex;        /* alinha ícone e texto */
+  align-items: center;
+  gap: 10px;            /* espaço entre ícone e texto */
+  padding: 12px 16px;   /* área clicável confortável */
+  font-size: 0.82rem;   /* tamanho pequeno */
+  color: var(--text-dim); /* texto acinzentado */
+  cursor: pointer;      /* cursor de mão */
+  transition: all 0.15s; /* transição rápida para feedback imediato */
+  background: transparent; /* fundo transparente */
+}
+
+.dropdown-item:hover {
+  color: var(--text);          /* texto branco */
+}
+
+/* Item de perigo (ex: Sair da Conta) */
+.dropdown-item.danger {
+  background: transparent; /* fundo transparente */
+}
+
+.dropdown-item.danger:hover {
+  background: rgba(255, 45, 85, 0.1); /* fundo avermelhado */
+  color: var(--red);                   /* texto vermelho */
+}
+
+/* Ícone dos itens do dropdown */
+.dropdown-icon {
+  font-size: 1rem;     /* tamanho do emoji */
+  width: 20px;         /* largura fixa para alinhamento */
+  text-align: center;  /* centraliza o ícone */
+}
+
+/* ── SEÇÃO HERO ──────────────────────────────────────────── */
+.hero {
+  position: relative;    /* contexto para elementos absolutos internos */
+  height: 100vh;         /* ocupa toda a altura da viewport */
+  min-height: 600px;     /* altura mínima para não comprimir em telas baixas */
+  display: flex;         /* posiciona o conteúdo */
+  align-items: flex-end; /* alinha o conteúdo no rodapé do hero */
+  overflow: hidden;      /* esconde partes que saem da área */
+}
+
+/* Fundo do hero com gradientes */
+.hero-bg {
+  position: absolute;   /* sobrepõe o hero */
+  inset: 0;             /* cobre toda a área */
+  background:
+    radial-gradient(ellipse at 80% 40%, rgba(255, 45, 85, 0.2) 0%, transparent 50%),   /* brilho vermelho à direita */
+    radial-gradient(ellipse at 10% 60%, rgba(98, 0, 234, 0.2) 0%, transparent 50%),    /* brilho roxo à esquerda */
+    linear-gradient(135deg, #0d0014 0%, #00050f 50%, #0d0014 100%); /* gradiente base */
+}
+
+/* Emoji de super-herói decorativo (fundo) */
+.hero-bg::before {
+  content: '🦸';          /* emoji decorativo */
+  position: absolute;      /* posicionado no hero */
+  right: 8%;               /* distância da borda direita */
+  top: 50%;                /* centralizado verticalmente */
+  transform: translateY(-55%); /* ajuste fino de alinhamento */
+  font-size: min(38vw, 520px); /* tamanho fluido com limite máximo */
+  opacity: 0.05;           /* quase invisível, apenas textura */
+  filter: blur(4px);       /* desfocado para suavizar */
+  pointer-events: none;    /* não interfere com cliques */
+}
+
+/* Camada de gradiente que escurece bordas do hero */
+.hero-fade {
+  position: absolute; /* sobrepõe o hero-bg */
+  inset: 0;           /* cobre tudo */
+  background:
+    /* Gradiente horizontal: escurece à esquerda onde fica o texto */
+    linear-gradient(to right, rgba(5, 5, 8, 0.95) 25%, rgba(5, 5, 8, 0.3) 65%, transparent),
+    /* Gradiente vertical: escurece na base para transição suave */
+    linear-gradient(to top, rgba(5, 5, 8, 1) 0%, rgba(5, 5, 8, 0) 45%);
+}
+
+/* Conteúdo textual do hero */
+.hero-content {
+  position: relative;    /* fica acima das camadas de fundo */
+  z-index: 2;            /* empilhamento acima do hero-fade */
+  padding: 0 60px 90px;  /* espaçamento: sem cima, generoso nas laterais e base */
+  max-width: 640px;      /* largura máxima para legibilidade do texto */
+}
+
+/* Etiqueta de destaque acima do título */
+.hero-eyebrow {
+  display: inline-flex;   /* inline para não ocupar a linha toda */
+  align-items: center;    /* centraliza ícone e texto */
+  gap: 8px;               /* espaço entre emoji e texto */
+  background: var(--glass-md);  /* fundo glassmorphism */
+  backdrop-filter: var(--blur-sm); /* desfoque */
+  border: 1px solid var(--glass-border); /* borda sutil */
+  border-radius: 20px;    /* totalmente arredondado (pílula) */
+  padding: 5px 14px;      /* espaçamento interno */
+  font-size: 0.7rem;      /* muito pequeno */
+  font-weight: 700;       /* negrito */
+  letter-spacing: 3px;    /* espaçamento estilo all-caps */
+  text-transform: uppercase; /* maiúsculas */
+  color: var(--red);      /* vermelho da marca */
+  margin-bottom: 18px;    /* espaço antes do título principal */
+}
+
+/* Título principal do hero */
+.hero-title {
+  font-size: clamp(2.8rem, 6vw, 5rem); /* fluido: de 2.8rem a 5rem */
+  font-weight: 800;         /* ultra negrito */
+  line-height: 0.95;        /* entrelinhamento bem compacto para grandes títulos */
+  letter-spacing: -1px;     /* kerning negativo para títulos grandes */
+  margin-bottom: 16px;      /* espaço antes da descrição */
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5); /* sombra para legibilidade */
+}
+
+/* Descrição do conteúdo em destaque */
+.hero-desc {
+  font-size: 1rem;           /* tamanho confortável para leitura */
+  font-weight: 300;          /* peso leve para contraste com o título bold */
+  line-height: 1.7;          /* entrelinhamento generoso para leitura */
+  color: rgba(255, 255, 255, 0.8); /* branco levemente opaco */
+  margin-bottom: 20px;       /* espaço antes dos badges */
+  max-width: 500px;          /* limite de largura para não ultrapassar ~80 chars */
+}
+
+/* Container das badges de metadados */
+.hero-meta {
+  display: flex;    /* alinha as badges horizontalmente */
+  gap: 10px;        /* espaço entre badges */
+  align-items: center; /* centraliza verticalmente */
+  flex-wrap: wrap;  /* quebra linha se necessário */
+  margin-bottom: 28px; /* espaço antes dos botões */
+}
+
+/* Container dos botões de ação do hero */
+.hero-actions {
+  display: flex;   /* alinha botões horizontalmente */
+  gap: 12px;       /* espaço entre botões */
+  flex-wrap: wrap; /* quebra linha em telas pequenas */
+}
+
+/* ── SEÇÃO DE LINHAS (ROWS) ──────────────────────────────── */
+.rows-section {
+  position: relative; /* contexto de empilhamento */
+  z-index: 1;         /* acima do fundo */
+  padding: 0 0 80px;  /* espaçamento inferior para o footer */
+  margin-top: -80px;  /* sobreposição sobre o hero para transição visual */
+}
+
+/* Linha individual de cards */
+.row {
+  padding: 24px 0 12px; /* espaçamento vertical */
+}
+
+/* Cabeçalho de cada linha (título + "Ver tudo") */
+.row-header {
+  display: flex;             /* título à esquerda, "ver tudo" à direita */
+  align-items: center;       /* centraliza verticalmente */
+  justify-content: space-between; /* separa nos extremos */
+  padding: 0 48px;           /* alinhamento com o restante do layout */
+  margin-bottom: 18px;       /* espaço antes do scroll de cards */
+}
+
+/* Título da linha */
+.row-title {
+  font-size: 1.05rem;  /* tamanho de seção */
+  font-weight: 700;    /* negrito */
+  letter-spacing: 0.3px; /* espaçamento sutil */
+}
+
+/* Link "Ver tudo" */
+.row-see-all {
+  font-size: 0.78rem;      /* menor, sem destaque */
+  font-weight: 500;        /* peso médio */
+  color: var(--text-dim);  /* acinzentado */
+  cursor: pointer;         /* cursor de mão */
+  transition: color 0.2s;  /* transição suave */
+  background: none;        /* sem fundo */
+  display: none;           /* ocultar o botão */
+}
+
+.row-see-all:hover {
+  color: var(--text); /* branco ao hover */
+}
+
+/* Container com scroll horizontal dos cards */
+.row-track {
+  display: flex;                  /* cards em linha */
+  gap: 12px;                      /* espaço entre cards */
+  overflow-x: auto;               /* permite scroll horizontal */
+  padding: 12px 48px 24px;       /* espaçamento com room para sombras dos cards */
+  scrollbar-width: none;          /* esconde barra de scroll no Firefox */
+  -webkit-overflow-scrolling: touch; /* scroll fluido em iOS */
+  scroll-snap-type: x proximity;    /* snapping suave nos cards */
+}
+
+/* Esconde scrollbar no WebKit (Chrome/Safari) */
+.row-track::-webkit-scrollbar {
+  display: none; /* scrollbar invisível mas funcional */
+}
+
+/* ── CARD DE CONTEÚDO ────────────────────────────────────── */
+.card {
+  flex: 0 0 200px;      /* largura fixa de 200px, não encolhe nem cresce */
+  border-radius: 14px;  /* cantos arredondados */
+  overflow: visible;    /* necessário para o hover expandido não ser cortado */
+  position: relative;   /* contexto para elementos internos */
+  cursor: pointer;      /* cursor de mão */
+  scroll-snap-align: start; /* alinha ao início no scroll snapping */
+  /* Transição com delay para z-index */
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), z-index 0s 0.35s;
+  z-index: 1; /* empilhamento base */
+}
+
+/* Hover expande o card como se "saltasse" da tela */
+.card:hover {
+  transform: scale(1.32) translateY(-12px); /* ampliar 32% e subir */
+  z-index: 200;          /* fica na frente de todos os outros cards */
+  /* Remove delay do z-index no hover (aplica imediatamente) */
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), z-index 0s;
+}
+
+/* Thumbnail (imagem/ícone do card) */
+.card-thumb {
+  width: 200px;       /* largura igual ao card */
+  height: 118px;      /* proporção 16:9 aproximada */
+  border-radius: 14px; /* cantos arredondados */
+  display: flex;       /* centraliza o emoji */
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;     /* tamanho do emoji decorativo */
+  position: relative;  /* contexto para shine e progress */
+  overflow: hidden;    /* recorta shine e progress nos cantos */
+  border: 1px solid rgba(255, 255, 255, 0.06); /* borda muito sutil */
+  transition: border-radius 0.35s; /* transição de cantos ao hover */
+}
+
+/* Ao hover, achata os cantos inferiores para unir com o painel */
+.card:hover .card-thumb {
+  border-radius: 14px 14px 0 0; /* topo arredondado, base reta */
+}
+
+/* Reflexo diagonal sobre o thumbnail (efeito de brilho) */
+.card-thumb-shine {
+  position: absolute; /* sobrepõe o thumbnail */
+  inset: 0;           /* cobre tudo */
+  /* Gradiente diagonal do branco ao transparente */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, transparent 50%);
+  pointer-events: none; /* não interfere com cliques */
+}
+
+/* ── PAINEL DE INFORMAÇÕES DO CARD (visível no hover) ────── */
+.card-panel {
+  background: rgba(16, 16, 22, 0.95); /* fundo escuro quase opaco */
+  backdrop-filter: blur(24px);         /* desfoque para glassmorphism */
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border); /* borda sutil */
+  border-top: none;           /* sem borda no topo (conectado ao thumb) */
+  border-radius: 0 0 14px 14px; /* cantos arredondados apenas embaixo */
+  padding: 12px;              /* espaçamento interno */
+  opacity: 0;                 /* invisível por padrão */
+  transform: translateY(-6px); /* levemente acima */
+  /* Transição com delay para aparecer após o thumb expandir */
+  transition: opacity 0.25s 0.1s, transform 0.25s 0.1s;
+  pointer-events: none;       /* não captura cliques quando invisível */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7); /* sombra profunda */
+}
+
+/* Painel aparece ao hover */
+.card:hover .card-panel {
+  opacity: 1;             /* fica visível */
+  transform: translateY(0); /* desce para posição normal */
+  pointer-events: all;    /* começa a capturar cliques */
+}
+
+/* Linha de botões de ação dentro do painel */
+.card-actions-row {
+  display: flex;       /* alinha botões horizontalmente */
+  gap: 6px;            /* pequeno espaço entre botões */
+  margin-bottom: 8px;  /* espaço antes das informações */
+  align-items: center; /* centraliza verticalmente */
+}
+
+/* Botão circular de ação (play, adicionar, like) */
+.card-action-btn {
+  width: 28px; height: 28px; /* botão pequeno e circular */
+  border-radius: 50%;          /* totalmente redondo */
+  border: 1.5px solid rgba(255, 255, 255, 0.3); /* borda semi-transparente */
+  background: rgba(0, 0, 0, 0.5); /* fundo escuro translúcido */
+  backdrop-filter: var(--blur-sm); /* desfoque */
+  color: var(--text);              /* ícone branco */
+  font-size: 0.7rem;               /* tamanho do ícone */
+  cursor: pointer;                 /* cursor de mão */
+  display: flex;                   /* centraliza o ícone */
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s;           /* transição rápida para feedback */
+}
+
+.card-action-btn:hover {
+  transform: scale(1.15);          /* amplia levemente */
+  border-color: white;             /* borda branca */
+}
+
+/* Botão de play — destaque em branco */
+.card-action-btn.play {
+  background: white;    /* fundo branco para máximo contraste */
+  color: black;         /* ícone preto */
+  border-color: white;  /* borda branca */
+  font-size: 0.8rem;    /* ícone ligeiramente maior */
+}
+
+/* Linha de informações de metadados do card */
+.card-info-row {
+  display: flex;    /* alinha itens horizontalmente */
+  align-items: center; /* centraliza verticalmente */
+  gap: 6px;         /* espaço entre itens */
+  margin-bottom: 6px; /* espaço antes do título */
+  font-size: 0.68rem; /* texto muito pequeno */
+}
+
+/* Percentual de compatibilidade */
+.match { color: #46d369; font-weight: 700; } /* verde e negrito */
+
+/* Ano de lançamento */
+.year  { color: var(--text-dim); } /* acinzentado */
+
+/* Pílula de qualidade (HD, 4K) */
+.pill {
+  border: 1px solid rgba(255, 255, 255, 0.25); /* borda sutil */
+  border-radius: 3px;      /* quase retangular */
+  padding: 1px 5px;        /* espaçamento mínimo */
+  color: var(--text-dim);  /* acinzentado */
+  font-size: 0.6rem;       /* muito pequeno */
+}
+
+/* Título do card (no painel hover) */
+.card-title-sm {
+  font-size: 0.78rem;   /* pequeno mas legível */
+  font-weight: 700;     /* negrito */
+  margin-bottom: 4px;   /* espaço antes da descrição */
+  white-space: nowrap;  /* não quebra linha */
+  overflow: hidden;     /* esconde overflow */
+  text-overflow: ellipsis; /* adiciona "..." quando truncado */
+}
+
+/* Descrição curta do card */
+.card-desc-sm {
+  font-size: 0.66rem;   /* muito pequeno */
+  line-height: 1.45;    /* entrelinhamento adequado */
+  color: var(--text-dim); /* acinzentado */
+  /* Limita a exibição em 2 linhas (webkit) */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;         /* máximo 2 linhas */
+  -webkit-box-orient: vertical;  /* orientação vertical do clamp */
+  overflow: hidden;              /* esconde o excesso */
+}
+
+/* ── BARRA DE PROGRESSO (para "Continuar Assistindo") ────── */
+.progress {
+  position: absolute; /* posicionado na base do thumbnail */
+  bottom: 0;          /* colado na borda inferior */
+  left: 0; right: 0;  /* largura total */
+  height: 3px;        /* barra fina */
+  background: rgba(255, 255, 255, 0.15); /* trilha cinza translúcida */
+}
+
+.progress-fill {
+  height: 100%;           /* preenche toda a altura da trilha */
+  background: var(--red); /* preenchimento vermelho da marca */
+}
+
+/* ── MODAL ───────────────────────────────────────────────── */
+/* Overlay escuro por trás do modal */
+.modal-overlay {
+  position: fixed;    /* fixado na tela */
+  inset: 0;           /* cobre tudo */
+  background: rgba(0, 0, 0, 0.75); /* escurecimento do fundo */
+  backdrop-filter: blur(6px);       /* desfoque do conteúdo por trás */
+  z-index: 2000;      /* acima de tudo, incluindo a navbar (z:1000) */
+  display: flex;      /* centraliza o modal */
+  align-items: center;
+  justify-content: center;
+  padding: 20px;      /* margem para telas pequenas */
+  opacity: 0;         /* invisível por padrão */
+  pointer-events: none; /* não captura cliques quando fechado */
+  transition: opacity 0.3s; /* fade in/out */
+}
+
+/* Estado visível do overlay */
+.modal-overlay.show {
+  opacity: 1;         /* totalmente visível */
+  pointer-events: all; /* captura cliques */
+}
+
+/* Janela do modal */
+.modal {
+  background: rgba(14, 14, 20, 0.96); /* fundo escuro quase opaco */
+  backdrop-filter: blur(40px);         /* desfoque intenso */
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid var(--glass-border); /* borda sutil */
+  border-radius: 20px;  /* cantos bem arredondados */
+  width: min(880px, 100%); /* responsivo: máximo 880px */
+  max-height: 90vh;     /* não ultrapassa 90% da altura da tela */
+  overflow-y: auto;     /* scroll interno quando necessário */
+  position: relative;   /* contexto para o botão fechar */
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.8); /* sombra muito profunda */
+  transform: translateY(24px) scale(0.97); /* estado inicial (entrada) */
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); /* animação spring */
+  scrollbar-width: none; /* sem scrollbar visível */
+}
+
+/* Modal na posição final (visível) */
+.modal-overlay.show .modal {
+  transform: translateY(0) scale(1); /* posição e escala normais */
+}
+
+/* Esconde scrollbar do modal no WebKit */
+.modal::-webkit-scrollbar { display: none; }
+
+/* Área de destaque do modal (banner grande) */
+.modal-hero {
+  position: relative;    /* contexto para elementos internos */
+  height: 320px;         /* altura do banner */
+  display: flex;         /* centraliza o emoji */
+  align-items: center;
+  justify-content: center;
+  font-size: min(120px, 20vw); /* emoji fluido */
+  border-radius: 20px 20px 0 0; /* cantos arredondados apenas no topo */
+  overflow: hidden;      /* recorta conteúdo nos cantos */
+}
+
+/* Gradiente que escurece a base do modal-hero para o título */
+.modal-hero-fade {
+  position: absolute;   /* sobrepõe o hero */
+  inset: 0;             /* cobre tudo */
+  background: linear-gradient(to top, rgba(14, 14, 20, 1) 0%, transparent 50%);
+}
+
+/* Área com título na base do modal-hero */
+.modal-hero-bottom {
+  position: absolute; /* no rodapé do hero */
+  bottom: 20px;       /* espaço da borda inferior */
+  left: 28px; right: 28px; /* margens laterais */
+  z-index: 2;         /* acima do fade */
+}
+
+/* Título do modal */
+.modal-title {
+  font-size: 2.2rem;   /* grande e impactante */
+  font-weight: 800;    /* ultra negrito */
+  letter-spacing: -0.5px; /* kerning negativo para títulos grandes */
+}
+
+/* Botão fechar (×) do modal */
+.modal-close {
+  position: absolute;  /* posicionado no canto do modal */
+  top: 16px; right: 16px; /* distância do canto */
+  z-index: 10;         /* acima do conteúdo do hero */
+  width: 38px; height: 38px; /* tamanho quadrado */
+  border-radius: 50%;  /* totalmente redondo */
+  background: rgba(0, 0, 0, 0.6); /* fundo escuro */
+  backdrop-filter: blur(10px);     /* desfoque */
+  border: 1px solid var(--glass-border); /* borda sutil */
+  color: var(--text);  /* × branco */
+  font-size: 1rem;     /* tamanho do símbolo */
+  cursor: pointer;     /* cursor de mão */
+  display: flex;       /* centraliza o × */
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s; /* suaviza hover */
+}
+
+.modal-close:hover {
+  background: var(--glass-hi);   /* fundo mais opaco */
+  transform: rotate(90deg);      /* gira 90° para efeito visual */
+}
+
+/* Corpo do modal com grid de 2 colunas */
+.modal-body {
+  padding: 0 28px 28px;         /* espaçamento interno */
+  display: grid;                 /* layout em grid */
+  grid-template-columns: 3fr 2fr; /* coluna principal (3) + sidebar (2) */
+  gap: 28px;                     /* espaço entre colunas */
+}
+
+/* Botões de ação do modal */
+.modal-actions {
+  display: flex;   /* horizontal */
+  gap: 10px;       /* espaço entre botões */
+  margin-bottom: 16px; /* espaço antes das badges */
+  flex-wrap: wrap; /* quebra linha se necessário */
+}
+
+/* Linha de metadados do modal */
+.modal-meta-row {
+  display: flex;      /* horizontal */
+  gap: 8px;           /* espaço entre badges */
+  align-items: center;
+  flex-wrap: wrap;    /* quebra linha */
+  margin-bottom: 14px; /* espaço antes da descrição */
+}
+
+/* Descrição completa do conteúdo */
+.modal-desc {
+  font-size: 0.9rem;           /* tamanho confortável para leitura */
+  line-height: 1.75;           /* entrelinhamento generoso */
+  color: rgba(255, 255, 255, 0.82); /* branco levemente opaco */
+}
+
+/* Título da sidebar do modal */
+.modal-side h4 {
+  font-size: 0.72rem;        /* muito pequeno */
+  font-weight: 600;          /* negrito */
+  letter-spacing: 2px;       /* espaçamento estilo all-caps */
+  text-transform: uppercase; /* maiúsculas */
+  color: var(--text-dim);    /* acinzentado */
+  margin-bottom: 12px;       /* espaço antes dos detalhes */
+}
+
+/* Detalhes técnicos (elenco, formato, áudio) */
+.modal-detail {
+  font-size: 0.82rem;      /* tamanho pequeno */
+  line-height: 2;          /* espaçamento duplo para legibilidade */
+  color: var(--text-dim);  /* acinzentado */
+}
+
+.modal-detail strong {
+  color: var(--text); /* rótulos em branco para contraste */
+}
+
+/* ── RODAPÉ ──────────────────────────────────────────────── */
+.footer {
+  position: relative;  /* acima do fundo */
+  z-index: 1;
+  border-top: 1px solid var(--glass-border); /* linha separadora */
+  padding: 28px 48px;  /* espaçamento interno */
+  display: flex;       /* layout horizontal */
+  align-items: center; /* centraliza verticalmente */
+  justify-content: space-between; /* distribui nos extremos */
+  flex-wrap: wrap;     /* quebra linha em telas menores */
+  gap: 16px;           /* espaço quando quebra linha */
+}
+
+/* Lado esquerdo do footer (logo) */
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Logotipo no footer */
+.footer-logo {
+  font-size: 1.2rem;       /* menor que o logo da navbar */
+  font-weight: 800;        /* ultra negrito */
+  letter-spacing: 4px;     /* espaçamento de branding */
+  background: linear-gradient(135deg, #fff 30%, rgba(255, 255, 255, 0.4));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Nota de copyright */
+.footer-note {
+  font-size: 0.75rem;      /* muito pequeno */
+  color: var(--text-dim);  /* acinzentado */
+  line-height: 1.5;        /* espaçamento para conforto */
+}
+
+/* Lista de links do footer */
+.footer-links {
+  display: flex;    /* horizontal */
+  gap: 20px;        /* espaço entre links */
+  list-style: none; /* sem bullets */
+}
+
+.footer-links a {
+  font-size: 0.75rem;      /* pequeno */
+  color: var(--text-dim);  /* acinzentado */
+  text-decoration: none;   /* sem sublinhado */
+  transition: color 0.2s;  /* suaviza hover */
+}
+
+.footer-links a:hover {
+  color: var(--text); /* branco ao hover */
+}
+
+/* ── RESPONSIVIDADE ──────────────────────────────────────── */
+@media (max-width: 900px) {
+  .navbar { padding: 0 24px; }         /* menos padding na navbar */
+  .nav-links { display: none; }        /* esconde links na navbar (mobile) */
+  .hero-content { padding: 0 28px 80px; } /* menos padding no hero */
+  .row-header { padding: 0 24px; }     /* menos padding nos cabeçalhos */
+  .row-track { padding: 12px 24px 24px; } /* menos padding no scroll */
+  .modal-body { grid-template-columns: 1fr; } /* uma coluna no modal */
+  .footer { padding: 20px 24px; flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 550px) {
+  .hero-title { font-size: 2.2rem; }    /* título menor em mobile */
+  .hero-content { padding: 0 20px 70px; }
+  .row-header { padding: 0 16px; }
+  .row-track { padding: 8px 16px 20px; }
+  .card { flex: 0 0 155px; }           /* cards mais estreitos */
+  .card-thumb { width: 155px; height: 92px; } /* thumb proporcional */
+  .modal-hero { height: 220px; }        /* hero do modal menor */
+  .modal-title { font-size: 1.6rem; }   /* título menor */
+  .modal-body { padding: 0 16px 20px; } /* menos padding */
+}

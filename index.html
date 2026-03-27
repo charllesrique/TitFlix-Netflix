@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Titflix — Sua plataforma de streaming de heróis">
+  <title>Titflix</title>
+
+  <!-- Pré-conexão ao servidor de fontes para carregamento mais rápido -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Estilos compartilhados e específicos da página -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <!-- ── FUNDO ANIMADO ────────────────────────────────────── -->
+  <!-- Orbs: círculos coloridos com blur que criam o ambiente visual -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+  </div>
+
+  <!-- Textura de ruído sutil sobre o fundo -->
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <!-- ── WRAPPER PRINCIPAL ────────────────────────────────── -->
+  <div id="page-wrap">
+
+    <!-- ── BARRA DE NAVEGAÇÃO ──────────────────────────────── -->
+    <header>
+      <nav class="navbar" id="navbar" role="navigation" aria-label="Navegação principal">
+
+        <!-- Lado esquerdo: logo + links -->
+        <div class="nav-left">
+
+          <!-- Logo com link para a seleção de perfis -->
+          <a href="profiles.html" class="logo" aria-label="Titflix — Página inicial">
+            <div class="logo-icon" aria-hidden="true">▶</div>
+            <span class="logo-text">TITFLIX</span>
+          </a>
+
+          <!-- Links de navegação principais -->
+          <ul class="nav-links" role="list">
+            <li><a href="#" class="active" aria-current="page">Início</a></li>
+            <li><a href="#">Séries</a></li>
+            <li><a href="#">Filmes</a></li>
+            <li><a href="#">Novidades</a></li>
+            <li><a href="#">Minha Lista</a></li>
+          </ul>
+
+        </div>
+
+        <!-- Lado direito: busca, notificações e perfil -->
+        <div class="nav-right">
+
+          <!-- Botão de busca -->
+          <button class="icon-btn" title="Buscar" aria-label="Buscar conteúdo"
+                  onclick="alert('Busca — em breve!')">🔍</button>
+
+          <!-- Botão de notificações -->
+          <button class="icon-btn" title="Notificações" aria-label="Ver notificações"
+                  onclick="alert('Notificações — em breve!')">🔔</button>
+
+          <!-- Menu de perfil com dropdown -->
+          <div class="nav-profile" id="navProfile"
+               role="button" tabindex="0"
+               aria-haspopup="true" aria-expanded="false"
+               aria-label="Menu do perfil">
+
+            <!-- Avatar do usuário logado (preenchido via JS) -->
+            <img src="" alt="" class="nav-avatar" id="navAvatar">
+            <span class="nav-username" id="navUsername"></span>
+            <span class="nav-chevron" aria-hidden="true">▾</span>
+
+            <!-- Dropdown com opções do perfil -->
+            <div class="dropdown" role="menu" aria-label="Opções do perfil">
+
+              <!-- Cabeçalho do dropdown com dados do usuário -->
+              <div class="dropdown-header">
+                <img src="" alt="" id="dropAvatar">
+                <div class="dropdown-header-info">
+                  <span id="dropUsername"></span>
+                  <span>Membro ativo</span>
+                </div>
+              </div>
+
+              <!-- Opções do menu -->
+              <button class="dropdown-item" role="menuitem" onclick="goSwitchProfile()">
+                <span class="dropdown-icon" aria-hidden="true">🔀</span>
+                Trocar Perfil
+              </button>
+              <button class="dropdown-item" role="menuitem" onclick="alert('Configurações — em breve!')">
+                <span class="dropdown-icon" aria-hidden="true">⚙️</span>
+                Configurações
+              </button>
+              <button class="dropdown-item danger" role="menuitem" onclick="goLogout()">
+                <span class="dropdown-icon" aria-hidden="true">🚪</span>
+                Sair da Conta
+              </button>
+
+            </div>
+          </div>
+
+        </div>
+      </nav>
+    </header>
+
+    <!-- ── SEÇÃO HERO (destaque principal) ────────────────── -->
+    <section class="hero" aria-label="Conteúdo em destaque">
+
+      <!-- Camadas de fundo do hero -->
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-fade" aria-hidden="true"></div>
+
+      <!-- Conteúdo textual do hero -->
+      <div class="hero-content">
+
+        <!-- Etiqueta de destaque -->
+        <div class="hero-eyebrow" aria-label="Em destaque">🔥 Em destaque</div>
+
+        <!-- Título do conteúdo em destaque -->
+        <h1 class="hero-title">Teen Titans Go!</h1>
+
+        <!-- Descrição do conteúdo -->
+        <p class="hero-desc">
+          Robin e os Jovens Titãs protegem Jump City de vilões bizarros enquanto vivem
+          aventuras caóticas e absolutamente hilárias no dia a dia do quartel-general.
+        </p>
+
+        <!-- Metadados: compatibilidade, avaliação, ano, gênero -->
+        <div class="hero-meta" aria-label="Informações do título">
+          <span class="badge badge-green">99% compatível</span>
+          <span class="badge badge-star">⭐ 8.2</span>
+          <span class="badge badge-glass">2026</span>
+          <span class="badge badge-glass">Ação · Comédia</span>
+        </div>
+
+        <!-- Botões de ação -->
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="openModal('hero')">▶ Assistir</button>
+          <button class="btn btn-glass"   onclick="openModal('hero')">ⓘ Mais Informações</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── SEÇÃO DE LINHAS DE CONTEÚDO ────────────────────── -->
+    <section class="rows-section" aria-label="Catálogo de títulos">
+
+      <!-- ── LINHA 1: Em Alta ──────────────────────────────── -->
+      <article class="row" aria-label="Em Alta Agora">
+        <div class="row-header">
+          <h2 class="row-title">🔥 Em Alta Agora</h2>
+          <button class="row-see-all" aria-label="Ver todos os títulos em alta">Ver tudo</button>
+        </div>
+        <div class="row-track" role="list" aria-label="Lista de títulos em alta">
+
+          <article class="card" role="listitem" onclick="openModal('batman')" aria-label="Batman: A Série">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#1a0a0a,#c62828)">
+              <span aria-hidden="true">🦇</span>
+              <div class="card-thumb-shine" aria-hidden="true"></div>
+            </div>
+            <div class="card-panel">
+              <div class="card-actions-row">
+                <button class="card-action-btn play" aria-label="Assistir Batman: A Série">▶</button>
+                <button class="card-action-btn" aria-label="Adicionar à Minha Lista">+</button>
+                <button class="card-action-btn" aria-label="Curtir">👍</button>
+              </div>
+              <div class="card-info-row">
+                <span class="match">97%</span>
+                <span class="year">1992</span>
+                <span class="pill">HD</span>
+              </div>
+              <h3 class="card-title-sm">Batman: A Série</h3>
+              <p class="card-desc-sm">O Cavaleiro das Trevas protege Gotham de seus maiores vilões.</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" onclick="openModal('flash')" aria-label="The Flash">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#0a0a1a,#1565c0)">
+              <span aria-hidden="true">⚡</span>
+              <div class="card-thumb-shine" aria-hidden="true"></div>
+            </div>
+            <div class="card-panel">
+              <div class="card-actions-row">
+                <button class="card-action-btn play" aria-label="Assistir The Flash">▶</button>
+                <button class="card-action-btn" aria-label="Adicionar à Minha Lista">+</button>
+                <button class="card-action-btn" aria-label="Curtir">👍</button>
+              </div>
+              <div class="card-info-row">
+                <span class="match">94%</span>
+                <span class="year">2014</span>
+                <span class="pill">HD</span>
+              </div>
+              <h3 class="card-title-sm">The Flash</h3>
+              <p class="card-desc-sm">Barry Allen usa super velocidade para proteger Central City.</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" onclick="openModal('aquaman')" aria-label="Aquaman">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#001a1a,#006064)">
+              <span aria-hidden="true">🔱</span>
+              <div class="card-thumb-shine" aria-hidden="true"></div>
+            </div>
+            <div class="card-panel">
+              <div class="card-actions-row">
+                <button class="card-action-btn play" aria-label="Assistir Aquaman">▶</button>
+                <button class="card-action-btn" aria-label="Adicionar à Minha Lista">+</button>
+                <button class="card-action-btn" aria-label="Curtir">👍</button>
+              </div>
+              <div class="card-info-row">
+                <span class="match">88%</span>
+                <span class="year">2018</span>
+                <span class="pill">4K</span>
+              </div>
+              <h3 class="card-title-sm">Aquaman</h3>
+              <p class="card-desc-sm">O Rei dos Mares luta para unir mundos terrestre e aquático.</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" onclick="openModal('jl')" aria-label="Liga da Justiça">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#0d0026,#4527a0)">
+              <span aria-hidden="true">🌟</span>
+              <div class="card-thumb-shine" aria-hidden="true"></div>
+            </div>
+            <div class="card-panel">
+              <div class="card-actions-row">
+                <button class="card-action-btn play" aria-label="Assistir Liga da Justiça">▶</button>
+                <button class="card-action-btn" aria-label="Adicionar à Minha Lista">+</button>
+                <button class="card-action-btn" aria-label="Curtir">👍</button>
+              </div>
+              <div class="card-info-row">
+                <span class="match">91%</span>
+                <span class="year">2001</span>
+                <span class="pill">HD</span>
+              </div>
+              <h3 class="card-title-sm">Liga da Justiça</h3>
+              <p class="card-desc-sm">Os maiores heróis da DC unem forças contra ameaças globais.</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" onclick="openModal('gl')" aria-label="Lanterna Verde">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#0a1a0a,#2e7d32)">
+              <span aria-hidden="true">💚</span>
+              <div class="card-thumb-shine" aria-hidden="true"></div>
+            </div>
+            <div class="card-panel">
+              <div class="card-actions-row">
+                <button class="card-action-btn play" aria-label="Assistir Lanterna Verde">▶</button>
+                <button class="card-action-btn" aria-label="Adicionar à Minha Lista">+</button>
+                <button class="card-action-btn" aria-label="Curtir">👍</button>
+              </div>
+              <div class="card-info-row">
+                <span class="match">85%</span>
+                <span class="year">2011</span>
+                <span class="pill">HD</span>
+              </div>
+              <h3 class="card-title-sm">Lanterna Verde</h3>
+              <p class="card-desc-sm">Hal Jordan descobre seu destino como guardião intergaláctico.</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" onclick="openModal('superman')" aria-label="Superman Animado">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#1a0505,#b71c1c)">
+              <span aria-hidden="true">🦸</span>
+              <div class="card-thumb-shine" aria-hidden="true"></div>
+            </div>
+            <div class="card-panel">
+              <div class="card-actions-row">
+                <button class="card-action-btn play" aria-label="Assistir Superman Animado">▶</button>
+                <button class="card-action-btn" aria-label="Adicionar à Minha Lista">+</button>
+                <button class="card-action-btn" aria-label="Curtir">👍</button>
+              </div>
+              <div class="card-info-row">
+                <span class="match">93%</span>
+                <span class="year">1996</span>
+                <span class="pill">HD</span>
+              </div>
+              <h3 class="card-title-sm">Superman Animado</h3>
+              <p class="card-desc-sm">O Homem de Aço defende Metrópolis com seus poderes alienígenas.</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" onclick="openModal('ww')" aria-label="Mulher-Maravilha">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#1a0d00,#e65100)">
+              <span aria-hidden="true">⚔️</span>
+              <div class="card-thumb-shine" aria-hidden="true"></div>
+            </div>
+            <div class="card-panel">
+              <div class="card-actions-row">
+                <button class="card-action-btn play" aria-label="Assistir Mulher-Maravilha">▶</button>
+                <button class="card-action-btn" aria-label="Adicionar à Minha Lista">+</button>
+                <button class="card-action-btn" aria-label="Curtir">👍</button>
+              </div>
+              <div class="card-info-row">
+                <span class="match">90%</span>
+                <span class="year">2017</span>
+                <span class="pill">4K</span>
+              </div>
+              <h3 class="card-title-sm">Mulher-Maravilha</h3>
+              <p class="card-desc-sm">Diana, princesa amazona, enfrenta a guerra e descobre seus poderes.</p>
+            </div>
+          </article>
+
+        </div>
+      </article>
+
+      <!-- ── LINHA 2: Continuar Assistindo ──────────────────── -->
+      <article class="row" aria-label="Continuar Assistindo">
+        <div class="row-header">
+          <h2 class="row-title">⏯️ Continuar Assistindo</h2>
+          <button class="row-see-all" aria-label="Ver tudo que está assistindo">Ver tudo</button>
+        </div>
+        <div class="row-track" role="list" aria-label="Títulos em progresso">
+
+          <article class="card" role="listitem" onclick="openModal('hero')" aria-label="Teen Titans Go! — Em progresso">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#1a1400,#f57f17)">
+              <span aria-hidden="true">🐦</span>
+              <div class="card-thumb-shine" aria-hidden="true"></div>
+              <div class="progress" aria-label="65% assistido">
+                <div class="progress-fill" style="width:65%"></div>
+              </div>
+            </div>
+            <div class="card-panel">
+              <div class="card-actions-row">
+                <button class="card-action-btn play" aria-label="Continuar assistindo Teen Titans Go!">▶</button>
+                <button class="card-action-btn" aria-label="Adicionar à Minha Lista">+</button>
+              </div>
+              <div class="card-info-row">
+                <span class="match">99%</span>
+                <span class="year">2013</span>
+              </div>
+              <h3 class="card-title-sm">Teen Titans Go!</h3>
+              <p class="card-desc-sm">T3 E14 · 4 min restantes</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" onclick="openModal('raven')" aria-label="Ravena: Sombras — Em progresso">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#1a001a,#6a1b9a)">
+              <span aria-hidden="true">🌑</span>
+              <div class="card-thumb-shine" aria-hidden="true"></div>
+              <div class="progress" aria-label="80% assistido">
+                <div class="progress-fill" style="width:80%"></div>
+              </div>
+            </div>
+            <div class="card-panel">
+              <div class="card-actions-row">
+                <button class="card-action-btn play" aria-label="Continuar assistindo Ravena">▶</button>
+                <button class="card-action-btn" aria-label="Adicionar à Minha Lista">+</button>
+              </div>
+              <div class="card-info-row">
+                <span class="match">96%</span>
+                <span class="year">2020</span>
+              </div>
+              <h3 class="card-title-sm">Ravena: Sombras</h3>
+              <p class="card-desc-sm">T1 E8 · 7 min restantes</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" onclick="openModal('starfire')" aria-label="Estelar: A Princesa — Em progresso">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#1a001a,#c2185b)">
+              <span aria-hidden="true">💫</span>
+              <div class="card-thumb-shine" aria-hidden="true"></div>
+              <div class="progress" aria-label="42% assistido">
+                <div class="progress-fill" style="width:42%"></div>
+              </div>
+            </div>
+            <div class="card-panel">
+              <div class="card-actions-row">
+                <button class="card-action-btn play" aria-label="Continuar assistindo Estelar">▶</button>
+                <button class="card-action-btn" aria-label="Adicionar à Minha Lista">+</button>
+              </div>
+              <div class="card-info-row">
+                <span class="match">92%</span>
+                <span class="year">2021</span>
+              </div>
+              <h3 class="card-title-sm">Estelar: A Princesa</h3>
+              <p class="card-desc-sm">T1 E5 · 12 min restantes</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" onclick="openModal('cyborg')" aria-label="Cyborg: Reboot — Em progresso">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#001a1a,#00838f)">
+              <span aria-hidden="true">🤖</span>
+              <div class="card-thumb-shine" aria-hidden="true"></div>
+              <div class="progress" aria-label="15% assistido">
+                <div class="progress-fill" style="width:15%"></div>
+              </div>
+            </div>
+            <div class="card-panel">
+              <div class="card-actions-row">
+                <button class="card-action-btn play" aria-label="Continuar assistindo Cyborg">▶</button>
+                <button class="card-action-btn" aria-label="Adicionar à Minha Lista">+</button>
+              </div>
+              <div class="card-info-row">
+                <span class="match">88%</span>
+                <span class="year">2022</span>
+              </div>
+              <h3 class="card-title-sm">Cyborg: Reboot</h3>
+              <p class="card-desc-sm">T1 E2 · 19 min restantes</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" onclick="openModal('beast')" aria-label="Beast Boy — Em progresso">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#0a1a0a,#388e3c)">
+              <span aria-hidden="true">🦎</span>
+              <div class="card-thumb-shine" aria-hidden="true"></div>
+              <div class="progress" aria-label="30% assistido">
+                <div class="progress-fill" style="width:30%"></div>
+              </div>
+            </div>
+            <div class="card-panel">
+              <div class="card-actions-row">
+                <button class="card-action-btn play" aria-label="Continuar assistindo Beast Boy">▶</button>
+                <button class="card-action-btn" aria-label="Adicionar à Minha Lista">+</button>
+              </div>
+              <div class="card-info-row">
+                <span class="match">90%</span>
+                <span class="year">2019</span>
+              </div>
+              <h3 class="card-title-sm">Beast Boy</h3>
+              <p class="card-desc-sm">T1 E3 · 16 min restantes</p>
+            </div>
+          </article>
+
+        </div>
+      </article>
+
+      <!-- ── LINHA 3: Mais Populares ──────────────────────── -->
+      <article class="row" aria-label="Mais Populares">
+        <div class="row-header">
+          <h2 class="row-title">🏆 Mais Populares</h2>
+          <button class="row-see-all" aria-label="Ver todos os títulos populares">Ver tudo</button>
+        </div>
+        <div class="row-track" role="list" aria-label="Lista de títulos mais populares">
+
+          <article class="card" role="listitem" onclick="openModal('mystic')" aria-label="Mystic Order">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#0d001a,#4a148c)">
+              <span aria-hidden="true">🔮</span>
+              <div class="card-thumb-shine" aria-hidden="true"></div>
+            </div>
+            <div class="card-panel">
+              <div class="card-actions-row">
+                <button class="card-action-btn play" aria-label="Assistir Mystic Order">▶</button>
+                <button class="card-action-btn" aria-label="Adicionar à Minha Lista">+</button>
+                <button class="card-action-btn" aria-label="Curtir">👍</button>
+              </div>
+              <div class="card-info-row">
+                <span class="match">95%</span>
+                <span class="year">2024</span>
+                <span class="pill">4K</span>
+              </div>
+              <h3 class="card-title-sm">Mystic Order</h3>
+              <p class="card-desc-sm">Uma ordem secreta protege o mundo de forças sobrenaturais.</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" onclick="openModal('pyro')" aria-label="Pyro Rising">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#1a0500,#bf360c)">
+              <span aria-hidden="true">🔥</span>
+              <div class="card-thumb-shine" aria-hidden="true"></div>
+            </div>
+            <div class="card-panel">
+              <div class="card-actions-row">
+                <button class="card-action-btn play" aria-label="Assistir Pyro Rising">▶</button>
+                <button class="card-action-btn" aria-label="Adicionar à Minha Lista">+</button>
+                <button class="card-action-btn" aria-label="Curtir">👍</button>
+              </div>
+              <div class="card-info-row">
+                <span class="match">91%</span>
+                <span class="year">2024</span>
+                <span class="pill">4K</span>
+              </div>
+              <h3 class="card-title-sm">Pyro Rising</h3>
+              <p class="card-desc-sm">Herói com poderes sobre o fogo enfrenta seu maior inimigo.</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" onclick="openModal('cosmos')" aria-label="Cosmos Dark">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#050a0a,#263238)">
+              <span aria-hidden="true">🌌</span>
+              <div class="card-thumb-shine" aria-hidden="true"></div>
+            </div>
+            <div class="card-panel">
+              <div class="card-actions-row">
+                <button class="card-action-btn play" aria-label="Assistir Cosmos Dark">▶</button>
+                <button class="card-action-btn" aria-label="Adicionar à Minha Lista">+</button>
+                <button class="card-action-btn" aria-label="Curtir">👍</button>
+              </div>
+              <div class="card-info-row">
+                <span class="match">89%</span>
+                <span class="year">2023</span>
+                <span class="pill">4K</span>
+              </div>
+              <h3 class="card-title-sm">Cosmos Dark</h3>
+              <p class="card-desc-sm">Exploradores descobrem uma anomalia que ameaça a galáxia.</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" onclick="openModal('jungle')" aria-label="Jungle Force">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#001a00,#1b5e20)">
+              <span aria-hidden="true">🌿</span>
+              <div class="card-thumb-shine" aria-hidden="true"></div>
+            </div>
+            <div class="card-panel">
+              <div class="card-actions-row">
+                <button class="card-action-btn play" aria-label="Assistir Jungle Force">▶</button>
+                <button class="card-action-btn" aria-label="Adicionar à Minha Lista">+</button>
+                <button class="card-action-btn" aria-label="Curtir">👍</button>
+              </div>
+              <div class="card-info-row">
+                <span class="match">83%</span>
+                <span class="year">2022</span>
+                <span class="pill">HD</span>
+              </div>
+              <h3 class="card-title-sm">Jungle Force</h3>
+              <p class="card-desc-sm">Guardiões da floresta lutam contra vilões corporativos.</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" onclick="openModal('tidal')" aria-label="Tidal Wave">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#001018,#01579b)">
+              <span aria-hidden="true">🌊</span>
+              <div class="card-thumb-shine" aria-hidden="true"></div>
+            </div>
+            <div class="card-panel">
+              <div class="card-actions-row">
+                <button class="card-action-btn play" aria-label="Assistir Tidal Wave">▶</button>
+                <button class="card-action-btn" aria-label="Adicionar à Minha Lista">+</button>
+                <button class="card-action-btn" aria-label="Curtir">👍</button>
+              </div>
+              <div class="card-info-row">
+                <span class="match">86%</span>
+                <span class="year">2023</span>
+                <span class="pill">HD</span>
+              </div>
+              <h3 class="card-title-sm">Tidal Wave</h3>
+              <p class="card-desc-sm">Uma ameaça aquática coloca toda a costa em perigo extremo.</p>
+            </div>
+          </article>
+
+          <article class="card" role="listitem" onclick="openModal('shadow')" aria-label="Shadow Blades">
+            <div class="card-thumb" style="background:linear-gradient(135deg,#1a001a,#6a0036)">
+              <span aria-hidden="true">🥷</span>
+              <div class="card-thumb-shine" aria-hidden="true"></div>
+            </div>
+            <div class="card-panel">
+              <div class="card-actions-row">
+                <button class="card-action-btn play" aria-label="Assistir Shadow Blades">▶</button>
+                <button class="card-action-btn" aria-label="Adicionar à Minha Lista">+</button>
+                <button class="card-action-btn" aria-label="Curtir">👍</button>
+              </div>
+              <div class="card-info-row">
+                <span class="match">87%</span>
+                <span class="year">2023</span>
+                <span class="pill">HD</span>
+              </div>
+              <h3 class="card-title-sm">Shadow Blades</h3>
+              <p class="card-desc-sm">Guerreiros das sombras travam guerra épica entre clãs rivais.</p>
+            </div>
+          </article>
+
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ── RODAPÉ ───────────────────────────────────────────── -->
+    <footer class="footer">
+      <div class="footer-left">
+        <div class="footer-logo" role="img" aria-label="Titflix">TITFLIX</div>
+      </div>
+      <p class="footer-note">© 2025 Titflix · Feito com ❤️ pelos Jovens Titãs · Projeto de portfólio</p>
+      <nav aria-label="Links do rodapé">
+        <ul class="footer-links">
+          <li><a href="#">Privacidade</a></li>
+          <li><a href="#">Termos</a></li>
+          <li><a href="#">Contato</a></li>
+        </ul>
+      </nav>
+    </footer>
+
+  </div><!-- /#page-wrap -->
+
+  <!-- ── MODAL DE DETALHES DO TÍTULO ──────────────────────── -->
+  <div class="modal-overlay"
+       id="modalOverlay"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="modalTitleLabel"
+       onclick="handleOverlayClick(event)">
+
+    <div class="modal" id="modal">
+
+      <!-- Botão de fechar -->
+      <button class="modal-close" onclick="closeModal()" aria-label="Fechar detalhes">✕</button>
+
+      <!-- Banner superior com emoji e título -->
+      <div class="modal-hero" id="modalHero"></div>
+
+      <!-- Corpo do modal: descrição + detalhes técnicos -->
+      <div class="modal-body">
+        <div>
+          <div class="modal-actions" id="modalActions"></div>
+          <div class="modal-meta-row" id="modalMeta"></div>
+          <p class="modal-desc" id="modalDesc"></p>
+        </div>
+        <aside class="modal-side">
+          <h4>Detalhes</h4>
+          <div class="modal-detail" id="modalDetail"></div>
+        </aside>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Lógica principal da home (autenticação, modal, navegação) -->
+  <script src="js/home.js"></script>
+
+</body>
+</html>

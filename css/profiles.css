@@ -1,0 +1,363 @@
+/* ============================================================
+   profiles.css — Estilos exclusivos da tela de seleção de perfis
+   ============================================================ */
+
+/* ── BODY (estrutura base da página) ─────────────────────── */
+body {
+  background: #050508;   /* fundo quase preto com leve tom azulado */
+  font-family: var(--font); /* aplica a fonte do projeto */
+  min-height: 100vh;     /* garante que o body ocupe toda a altura da tela */
+  display: flex;         /* flexbox para centralizar o conteúdo */
+  flex-direction: column; /* empilha filhos verticalmente */
+  align-items: center;   /* centraliza horizontalmente */
+  justify-content: center; /* centraliza verticalmente */
+  overflow: hidden;      /* esconde possível scroll causado pelos orbs */
+  position: relative;    /* contexto para z-index dos filhos */
+  color: var(--text);    /* cor de texto padrão */
+}
+
+/* ── CORES DOS ORBS (posição e cor de cada blob) ─────────── */
+/* Orb vermelho — canto superior esquerdo */
+.orb-1 {
+  width: 600px; height: 600px; /* dimensões do círculo */
+  background: radial-gradient(circle, #ff2d55, transparent 70%); /* gradiente circular vermelho */
+  top: -150px; left: -150px;   /* posição fora da tela para efeito de borda */
+  animation-delay: 0s;          /* começa a animar imediatamente */
+}
+
+/* Orb roxo — lado direito */
+.orb-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #7b2fff, transparent 70%); /* gradiente roxo */
+  top: 30%; right: -100px;      /* centralizado verticalmente, saindo pela direita */
+  animation-delay: -6s;          /* começa a animação em um ponto diferente do ciclo */
+}
+
+/* Orb azul — canto inferior */
+.orb-3 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, #0066ff, transparent 70%); /* gradiente azul */
+  bottom: -100px; left: 30%;    /* saindo pela base, levemente à direita */
+  animation-delay: -12s;         /* defasagem maior para movimento diferente */
+}
+
+/* Orb laranja — canto inferior direito */
+.orb-4 {
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, #ff6b35, transparent 70%); /* gradiente laranja */
+  bottom: 10%; right: 20%;       /* dentro da tela, no canto inferior direito */
+  animation-delay: -3s;           /* pequena defasagem */
+}
+
+/* ── CONTAINER PRINCIPAL DA PÁGINA ──────────────────────── */
+.profiles-page {
+  position: relative;     /* fica acima dos orbs de fundo */
+  z-index: 1;             /* empilhamento acima do z-index 0 do fundo */
+  display: flex;          /* flexbox para layout vertical centralizado */
+  flex-direction: column; /* conteúdo empilhado verticalmente */
+  align-items: center;    /* tudo centralizado horizontalmente */
+  padding: 40px 24px;     /* espaçamento interno (vertical | horizontal) */
+  width: 100%;            /* ocupa toda a largura disponível */
+  animation: pageIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; /* entrada suave com overshoot */
+}
+
+/* ── LOGO ────────────────────────────────────────────────── */
+.logo-wrap {
+  display: flex;        /* alinha ícone e texto lado a lado */
+  align-items: center;  /* centraliza verticalmente */
+  gap: 12px;            /* espaço entre ícone e texto */
+  margin-bottom: 12px;  /* espaço abaixo do logo antes do título */
+}
+
+/* Ícone quadrado com o símbolo de play */
+.logo-icon {
+  width: 44px;          /* largura fixa */
+  height: 44px;         /* altura fixa (quadrado) */
+  border-radius: 10px;  /* cantos arredondados */
+  background: var(--red); /* fundo vermelho da marca */
+  display: flex;         /* flexbox para centralizar o ícone interno */
+  align-items: center;   /* centralização vertical */
+  justify-content: center; /* centralização horizontal */
+  font-size: 1.3rem;    /* tamanho do símbolo ▶ */
+  box-shadow: 0 0 30px var(--red-glow); /* brilho vermelho difuso ao redor */
+}
+
+/* Nome "TITFLIX" em texto com gradiente */
+.logo-text {
+  font-size: 2rem;       /* tamanho grande e impactante */
+  font-weight: 800;      /* ultra negrito */
+  letter-spacing: 6px;   /* espaçamento entre letras estilo branding */
+  /* Gradiente que vai de branco puro ao branco translúcido */
+  background: linear-gradient(135deg, #fff 30%, rgba(255, 255, 255, 0.5));
+  -webkit-background-clip: text;    /* aplica gradiente ao texto (webkit) */
+  -webkit-text-fill-color: transparent; /* torna o preenchimento transparente para ver o gradiente */
+  background-clip: text;            /* aplica gradiente ao texto (padrão) */
+}
+
+/* ── TÍTULOS DA PÁGINA ───────────────────────────────────── */
+.profiles-heading {
+  font-size: clamp(1.4rem, 3.5vw, 2.2rem); /* tamanho fluido: mínimo 1.4rem, ideal 3.5vw, máximo 2.2rem */
+  font-weight: 300;           /* peso leve para contraste com o logo bold */
+  color: rgba(255, 255, 255, 0.8); /* branco levemente opaco */
+  letter-spacing: 1px;        /* espaçamento sutil entre letras */
+  margin-bottom: 8px;         /* pequeno espaço antes do subtítulo */
+  text-align: center;         /* centralizado */
+}
+
+.profiles-subheading {
+  font-size: 0.85rem;        /* tamanho pequeno, informação secundária */
+  font-weight: 400;          /* peso normal */
+  color: var(--text-dim);    /* texto acinzentado */
+  margin-bottom: 52px;       /* espaço generoso antes dos cards de perfil */
+  text-align: center;        /* centralizado */
+}
+
+/* ── GRADE DE PERFIS ─────────────────────────────────────── */
+.profiles-grid {
+  display: flex;           /* flexbox para layout horizontal */
+  gap: 24px;               /* espaço entre cada card de perfil */
+  justify-content: center; /* centraliza os cards */
+  flex-wrap: wrap;         /* quebra linha em telas menores */
+  max-width: 880px;        /* largura máxima para não esticar demais */
+  width: 100%;             /* 100% até o max-width */
+}
+
+/* ── CARD DE PERFIL INDIVIDUAL ───────────────────────────── */
+.profile-card {
+  display: flex;           /* flexbox para empilhar avatar e nome */
+  flex-direction: column;  /* avatar em cima, nome embaixo */
+  align-items: center;     /* tudo centralizado */
+  gap: 16px;               /* espaço entre o avatar e o nome */
+  cursor: pointer;         /* cursor de mão ao passar */
+  text-decoration: none;   /* remove sublinhado de link */
+  /* Animação de entrada escalonada (staggered) */
+  animation: cardIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Delays escalonados para cada card entrar em sequência */
+.profile-card:nth-child(1) { animation-delay: 0.15s; }
+.profile-card:nth-child(2) { animation-delay: 0.25s; }
+.profile-card:nth-child(3) { animation-delay: 0.35s; }
+.profile-card:nth-child(4) { animation-delay: 0.45s; }
+.profile-card:nth-child(5) { animation-delay: 0.55s; }
+
+/* Animação de entrada dos cards */
+@keyframes cardIn {
+  from {
+    opacity: 0;                          /* começa invisível */
+    transform: translateY(30px) scale(0.9); /* começa deslocado e menor */
+  }
+  to {
+    opacity: 1;                          /* termina visível */
+    transform: translateY(0) scale(1);  /* volta ao tamanho e posição normais */
+  }
+}
+
+/* Envoltório do avatar — cria a borda animada com gradiente */
+.avatar-shell {
+  position: relative;  /* contexto para pseudo-elementos de borda */
+  width: 140px;        /* largura do avatar */
+  height: 140px;       /* altura do avatar (quadrado) */
+  border-radius: 20px; /* cantos bem arredondados */
+  padding: 3px;        /* espaço que cria a aparência de borda */
+  background: var(--glass-border); /* fundo-borda translúcido padrão */
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); /* transição suave em hover */
+}
+
+/* Borda giratória com gradiente cônico (ativa no hover) */
+.avatar-shell::before {
+  content: '';          /* pseudo-elemento vazio para a borda */
+  position: absolute;   /* sobrepõe o elemento pai */
+  inset: -2px;          /* 2px além das bordas do pai */
+  border-radius: 22px;  /* raio ligeiramente maior que o pai */
+  /* Gradiente cônico que cria a aparência de arco colorido giratório */
+  background: conic-gradient(
+    from var(--angle, 0deg),
+    var(--card-color, #ff2d55),
+    transparent 40%,
+    var(--card-color, #ff2d55)
+  );
+  opacity: 0;           /* invisível por padrão */
+  transition: opacity 0.4s ease; /* fade in/out */
+  animation: spin 3s linear infinite; /* rotação contínua */
+}
+
+/* Propriedade CSS customizada para animar o ângulo do gradiente cônico */
+@property --angle {
+  syntax: '<angle>';    /* tipo da propriedade: ângulo */
+  initial-value: 0deg; /* começa do zero */
+  inherits: false;     /* não herda de elemento pai */
+}
+
+/* Animação que incrementa o ângulo para girar o gradiente */
+@keyframes spin {
+  to { --angle: 360deg; } /* gira 360° em loop */
+}
+
+/* Ativa a borda giratória ao passar o mouse no card */
+.profile-card:hover .avatar-shell::before {
+  opacity: 1; /* torna a borda visível */
+}
+
+/* Efeitos de hover no shell do avatar */
+.profile-card:hover .avatar-shell {
+  transform: translateY(-8px) scale(1.04); /* sobe e amplia levemente */
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5),   /* sombra escura para profundidade */
+    0 0 40px color-mix(in srgb, var(--card-color, #ff2d55) 30%, transparent); /* brilho colorido baseado na cor do personagem */
+}
+
+/* Recorte interno que contém a imagem */
+.avatar-inner {
+  width: 100%;         /* ocupa todo o espaço do shell */
+  height: 100%;        /* idem para a altura */
+  border-radius: 18px; /* levemente menor que o shell (3px - 2px padding) */
+  overflow: hidden;    /* recorta a imagem nos cantos */
+  position: relative;  /* contexto para o overlay */
+  z-index: 2;          /* acima do pseudo-elemento ::before */
+}
+
+/* Imagem do avatar */
+.avatar-inner img {
+  width: 100%;         /* preenche toda a largura */
+  height: 100%;        /* preenche toda a altura */
+  object-fit: cover;   /* recorta e centraliza mantendo proporção */
+  display: block;      /* remove espaço extra abaixo (inline vs block) */
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); /* zoom suave */
+}
+
+/* Zoom na imagem ao hover */
+.profile-card:hover .avatar-inner img {
+  transform: scale(1.08); /* amplia 8% para efeito de zoom */
+}
+
+/* Overlay escurecido com ícone de play */
+.avatar-overlay {
+  position: absolute;    /* sobrepõe a imagem */
+  inset: 0;              /* cobre todo o avatar-inner */
+  border-radius: 18px;   /* mantém cantos arredondados */
+  z-index: 3;            /* acima da imagem */
+  background: rgba(0, 0, 0, 0.35); /* escurecimento translúcido */
+  backdrop-filter: blur(2px);       /* desfoque leve por baixo */
+  display: flex;          /* centraliza o ícone */
+  align-items: center;    /* centralização vertical */
+  justify-content: center; /* centralização horizontal */
+  opacity: 0;             /* invisível por padrão */
+  transition: opacity 0.35s ease; /* fade in ao hover */
+}
+
+/* SVG do ícone de play dentro do overlay */
+.avatar-overlay svg {
+  width: 40px;   /* tamanho do ícone */
+  height: 40px;
+  fill: white;   /* ícone branco */
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6)); /* sombra para legibilidade */
+}
+
+/* Mostra o overlay ao hover no card */
+.profile-card:hover .avatar-overlay {
+  opacity: 1; /* torna o overlay visível */
+}
+
+/* ── NOME DO PERFIL ──────────────────────────────────────── */
+.profile-name-wrap {
+  display: flex;          /* flexbox para empilhar nome e tag */
+  flex-direction: column; /* nome acima, tag abaixo */
+  align-items: center;    /* centraliza horizontalmente */
+  gap: 4px;               /* pequeno espaço entre nome e tag */
+}
+
+.profile-name {
+  font-size: 1rem;                  /* tamanho legível */
+  font-weight: 500;                 /* peso médio */
+  color: rgba(255, 255, 255, 0.7); /* branco levemente opaco */
+  letter-spacing: 0.5px;           /* leve espaçamento */
+  transition: color 0.3s ease;     /* transição suave de cor */
+}
+
+/* Nome fica branco puro ao hover */
+.profile-card:hover .profile-name {
+  color: #fff; /* branco total em destaque */
+}
+
+/* Tag de identificação (ex: "Líder", "Shapeshifter") */
+.profile-tag {
+  font-size: 0.65rem;    /* muito pequeno, apenas identificação */
+  font-weight: 600;      /* negrito para legibilidade */
+  letter-spacing: 2px;   /* espaçamento estilo all-caps */
+  text-transform: uppercase; /* texto em maiúsculas */
+  color: var(--card-color, #ff2d55); /* cor baseada na variável do personagem */
+  opacity: 0;             /* invisível por padrão */
+  transform: translateY(4px); /* levemente abaixo */
+  transition: all 0.3s ease;  /* transição suave */
+}
+
+/* Tag aparece e sobe ao hover */
+.profile-card:hover .profile-tag {
+  opacity: 1;             /* fica visível */
+  transform: translateY(0); /* volta à posição normal */
+}
+
+/* ── DIVISOR ─────────────────────────────────────────────── */
+.profiles-divider {
+  width: 60px;                   /* largura pequena, apenas decorativo */
+  height: 1px;                   /* linha fina */
+  background: var(--glass-border); /* cor translúcida sutil */
+  margin: 44px 0 28px;          /* espaçamento vertical (antes | depois) */
+}
+
+/* ── BOTÃO GERENCIAR ─────────────────────────────────────── */
+.manage-btn {
+  display: flex;           /* alinha ícone e texto */
+  align-items: center;     /* centraliza verticalmente */
+  gap: 8px;                /* espaço entre ícone e texto */
+  padding: 12px 28px;      /* espaçamento interno */
+  border-radius: 10px;     /* cantos arredondados */
+  border: 1px solid var(--glass-border); /* borda translúcida */
+  background: var(--glass);              /* fundo glassmorphism */
+  backdrop-filter: var(--blur);          /* desfoque de fundo */
+  color: var(--text-dim);                /* texto acinzentado */
+  font-family: var(--font);              /* fonte do projeto */
+  font-size: 0.85rem;      /* tamanho pequeno */
+  font-weight: 500;        /* peso médio */
+  letter-spacing: 0.5px;  /* espaçamento sutil */
+  cursor: pointer;         /* cursor de mão */
+  transition: all 0.3s ease; /* suaviza hover */
+}
+
+.manage-btn:hover {
+  background: var(--glass-hover, rgba(255, 255, 255, 0.12)); /* fundo mais opaco */
+  color: var(--text);          /* texto branco */
+  border-color: rgba(255, 255, 255, 0.25); /* borda mais visível */
+  transform: translateY(-2px); /* leve elevação */
+}
+
+/* ── ANIMAÇÃO DE SAÍDA ───────────────────────────────────── */
+/* Aplicada via JS ao clicar em um perfil */
+.profiles-page.exit {
+  animation: pageOut 0.5s cubic-bezier(0.7, 0, 1, 1) both; /* saída rápida */
+}
+
+@keyframes pageOut {
+  to {
+    opacity: 0;                              /* desaparece */
+    transform: scale(1.04) translateY(-16px); /* cresce e sobe levemente */
+  }
+}
+
+/* ── RESPONSIVIDADE ──────────────────────────────────────── */
+@media (max-width: 700px) {
+  .profiles-grid { gap: 16px; }            /* menos espaço entre cards */
+  .avatar-shell { width: 110px; height: 110px; } /* avatares menores */
+}
+
+@media (max-width: 480px) {
+  .profiles-grid { gap: 12px; }            /* espaço ainda menor */
+  .avatar-shell {
+    width: 90px; height: 90px;             /* avatares pequenos em mobile */
+    border-radius: 14px;                   /* raio proporcional ao tamanho */
+  }
+  .avatar-inner { border-radius: 12px; }  /* raio interno proporcional */
+  .profiles-heading { margin-bottom: 4px; } /* menos espaço vertical */
+  .profiles-subheading { margin-bottom: 36px; } /* ajuste de espaço */
+}
